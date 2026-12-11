@@ -1,0 +1,34 @@
+name: Build macOS app
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.arch }}
+
+      - name: Build macOS application
+        run: bash build_mac_app.command
+
+      - name: Upload application
+        uses: actions/upload-artifact@v4
+        with:
+          name: NaverBlogTag-v7-${{ matrix.arch }}
+          path: release/*.zip
