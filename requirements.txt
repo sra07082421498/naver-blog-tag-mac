@@ -1,0 +1,3 @@
+pyautogui
+pyperclip
+pyobjc-framework-Quartz; sys_platform == "darwin"
